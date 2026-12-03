@@ -1,0 +1,11 @@
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ../frontend/dist:/usr/share/nginx/html:ro
+      - ./cloudflare.conf:/etc/nginx/conf.d/default.conf:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

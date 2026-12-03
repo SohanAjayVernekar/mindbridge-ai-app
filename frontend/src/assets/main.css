@@ -1,0 +1,151 @@
+
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --app-bg: #212121;
+  --app-panel: #303030;
+  --app-control: #3a3a3a;
+  --app-border: #454545;
+  --app-fg: #ececec;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --app-bg: #ffffff;
+  --app-panel: #fff;
+  --app-control: #f4f4f4;
+  --app-border: #e5e5e5;
+  --app-fg: #212121;
+}
+
+body {
+  margin: 0;
+  background-color: var(--app-bg);
+  color: var(--app-fg);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.devassist-dialog,
+.devassist-toast {
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  color: var(--app-fg);
+}
+
+.devassist-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]:not(:disabled):is(:hover, :focus-visible)::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  z-index: 5;
+  width: max-content;
+  max-width: 9rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #1e3250;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+header [data-tooltip]:not(:disabled):is(:hover, :focus-visible)::after {
+  top: calc(100% + 4px);
+  bottom: auto;
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition: opacity 160ms, transform 160ms;
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-enter-active,
+  .toast-leave-active {
+    transition: none;
+  }
+}
+
+[data-theme="light"] :is(#app, dialog) {
+  color: var(--app-fg);
+  --color-gray-950: #e5edf7;
+  --color-gray-800: #d9e2ee;
+  --color-gray-700: #d1deee;
+  --color-gray-500: #52647b;
+  --color-gray-400: #44566e;
+  --color-gray-300: #263951;
+  --color-blue-950: #e3eeff;
+  --color-blue-400: #245fc6;
+  --color-blue-300: #204f9e;
+  --color-green-950: #d9f5e6;
+  --color-green-400: #08754a;
+  --color-green-300: #166644;
+  --color-red-300: #92272c;
+  --color-red-400: #a72430;
+  --color-red-950: #ffe4e7;
+  --color-yellow-400: #805604;
+}
+
+[data-theme="light"] :is(#app, dialog) :is(.bg-\[\#0d1117\], .bg-\[\#161b22\], .bg-\[\#21262d\]) {
+  background-color: var(--app-panel);
+}
+
+[data-theme="light"] #app > .bg-\[\#0d1117\] {
+  background-color: var(--app-bg);
+  color: var(--app-fg);
+}
+
+[data-theme="light"] :is(.markdown-content, .markdown-content h1, .markdown-content h2, .markdown-content h3,
+  .markdown-content h4, .markdown-content strong, .dialog-input, .action-button) {
+  color: var(--app-fg);
+}
+
+[data-theme="light"] :is(.dialog-input, .action-button:hover:not(:disabled), .cancel-button:hover) {
+  background: var(--app-control);
+}
+
+[data-theme="light"] .markdown-content th {
+  background: var(--app-control);
+}
+
+[data-theme="light"] .markdown-content :is(th, td) {
+  border-color: var(--app-border);
+}
+
+[data-theme="light"] .markdown-content pre,
+[data-theme="light"] dialog pre.bg-\[\#0d1117\] {
+  background: #0d1117;
+  color: #e5e7eb;
+}
+
+[data-theme="light"] .markdown-content a {
+  color: #245fc6;
+}

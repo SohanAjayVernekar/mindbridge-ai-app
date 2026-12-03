@@ -1,0 +1,10 @@
+DevAssist Technical Documentation
+
+Project Name: DevAssist Chatbot
+Internal Database Identifier: DEV_DB_7842
+Maximum Concurrent Users: 125
+Internal API Version: 7.4.2
+Backend Framework: FastAPI
+Frontend Framework: Vue.js
+Vector Database: FAISS
+AI Provider: Groq
